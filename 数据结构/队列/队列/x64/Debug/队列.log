@@ -1,0 +1,5 @@
+﻿  Queue.c
+  test.c
+  正在生成代码...
+C:\数据结构\队列\队列\Queue.c(49,3): error C2065: “cp”: 未声明的标识符
+C:\数据结构\队列\队列\Queue.c(49,5): warning C4047: “=”:“int”与“QueueNode *”的间接级别不同

@@ -1,0 +1,8 @@
+﻿  练习01_爬楼梯.c
+  Heap.c
+  test.c
+  正在生成代码...
+C:\数据结构\堆\堆\test.c(33,8): warning C4244: “函数”: 从“time_t”转换到“unsigned int”，可能丢失数据
+  堆.vcxproj -> C:\数据结构\堆\x64\Debug\堆.exe
+  'pwsh.exe' 不是内部或外部命令，也不是可运行的程序
+  或批处理文件。
