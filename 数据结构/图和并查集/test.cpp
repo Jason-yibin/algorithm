@@ -32,8 +32,50 @@ void TestLinkGraph()
     std::cout << "\nUndirected:\n";
     undirected.Print();
 }
+void TestBFS()
+{
+    char vertices[] = { 'A', 'B', 'C', 'D', 'E' };
+    Graph<char, int, INT_MAX, true> graph(vertices, 5);
+
+    graph.AddEdge('A', 'B', 1);
+    graph.AddEdge('A', 'C', 1);
+    graph.AddEdge('B', 'D', 1);
+    graph.AddEdge('C', 'D', 1);
+    graph.AddEdge('D', 'A', 1);
+
+    std::cout << "BFS from A:\n";
+    graph.BFS('A');
+
+    std::cout << "BFS from E:\n";
+    graph.BFS('E');
+
+    std::cout << "BFS from X:\n";
+    graph.BFS('X');
+}
+void TestDFS()
+{
+    const char vertices[] = { 'A', 'B', 'C', 'D', 'E' };
+    link::Graph<char, int, INT_MAX, true> graph(vertices, 5);
+
+    graph.AddEdge('A', 'B', 1);
+    graph.AddEdge('A', 'C', 1);
+    graph.AddEdge('C', 'E', 1);
+    graph.AddEdge('E', 'A', 1);
+    graph.AddEdge('B', 'E', 1);
+
+    std::cout << "DFS from A:\n";
+    graph.DFS('A');
+
+    std::cout << "\nDFS from D:\n";
+    graph.DFS('D');
+
+    std::cout << "\nDFS from X:\n";
+    graph.DFS('X');
+}
 int main() {
     //TestGraph();
-    TestLinkGraph();
+    //TestLinkGraph();
+    //TestBFS();
+    TestDFS();
     return 0;
 }

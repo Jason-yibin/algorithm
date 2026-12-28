@@ -2,7 +2,9 @@
 #include<iostream>
 #include<vector>
 #include<map>
+#include<set>
 #include<climits>
+#include<queue>
 using namespace std;
 template<class V, class W,W MAX_W=INT_MAX, bool Direction = false>
 class Graph {
@@ -45,6 +47,26 @@ public:
 					 cout << '#' << ' ';
 			 }
 			 cout << endl;
+		 }
+	 }
+	 void BFS(const V& v) {
+		 int n = _vertexs.size();
+		 queue<V> q1;
+		 set<V> visited;
+		 q1.push(v);
+		 visited.insert(v);
+		 while (!q1.empty()) {
+			 int srci = GetVertexIndex(q1.front());
+			 if (srci == -1)
+				 return;
+			 for (size_t i = 0; i < n; i++) {
+				 if (_matrix[srci][i] != MAX_W && visited.find(_vertexs[i]) == visited.end()) {
+					 q1.push(_vertexs[i]);
+					 visited.insert(_vertexs[i]);
+				 }
+			 }
+			 cout << q1.front() << endl;
+			 q1.pop();
 		 }
 	 }
 private:
@@ -112,6 +134,30 @@ namespace link {
 					cout << _vertexs[edge->_srcIndex] << "->" << _vertexs[edge->_dstIndex] << endl;
 					edge = edge->_next;
 				}
+			}
+		}
+		void _DFS(vector<bool>& visited, int index) {
+			if (visited[index])
+				return;
+			cout << _vertexs[index] << endl;
+			visited[index] = true;
+			Edge edge=_linkTable[index];
+			while (edge) {
+				int i = edge->_dstIndex;
+				edge=edge->_next;
+				_DFS(visited, i);
+			}
+		}
+		void DFS(const V& v) {
+			int srci = GetVertexIndex(v);
+			if (srci == -1)
+				return;
+			int n = _vertexs.size();
+			vector<bool> visited(n, false);
+			_DFS(visited, srci);
+			for (size_t i = 0; i < n; i++) {
+				if (!visited[i])
+					_DFS(visited, i);
 			}
 		}
 		
