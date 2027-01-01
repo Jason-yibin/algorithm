@@ -5,9 +5,28 @@
 #include<set>
 #include<climits>
 #include<queue>
+#include"UnionFindSet.h"
+#include <stdexcept>
 using namespace std;
+template<class W>
+struct Edge {
+	int _srci;
+	int _dsti;
+	W _w;
+	Edge(int srci, int dsti, W w)
+		:_srci(srci)
+		, _dsti(dsti)
+		, _w(w)
+	{
+	}
+	bool operator>(const Edge& e)const {
+		return _w > e._w;
+	}
+};
 template<class V, class W,W MAX_W=INT_MAX, bool Direction = false>
 class Graph {
+	using Edge = ::Edge<W>;
+	using Self = Graph<V, W, MAX_W, Direction>;
 public:
 	Graph(V* arr,size_t n) {
 		for (int i = 0; i < n; i++) {
@@ -68,6 +87,58 @@ public:
 			 cout << q1.front() << endl;
 			 q1.pop();
 		 }
+	 }
+	 void BFS1(const V& v) {
+		 int n = _vertexs.size();
+		 queue<V> q1;
+		 set<V> visited;
+		 q1.push(v);
+		 visited.insert(v);
+		 while (!q1.empty()) {
+			 int cnt = q1.size();
+			 while (cnt--) {
+				 int srci = GetVertexIndex(q1.front());
+				 if (srci == -1)
+					 return;
+				 for (size_t i = 0; i < n; i++) {
+					 if (_matrix[srci][i] != MAX_W && visited.find(_vertexs[i]) == visited.end()) {
+						 q1.push(_vertexs[i]);
+						 visited.insert(_vertexs[i]);
+					 }
+				 }
+				 cout << q1.front();
+				 q1.pop();
+			 }
+			 cout << endl;
+		 }
+	 }
+	 W Kruskal(Self& minTree) {
+		 W ret = 0;
+		 priority_queue<Edge,vector<Edge>, greater<Edge>> q;
+		 int n = _vertexs.size();
+		 for (int i = 0; i < n; i++) {
+			 for (int j = 0; j < i; j++) {
+				 if (_matrix[i][j] != MAX_W) {
+					 q.push(Edge(i, j, _matrix[i][j]));
+				 }
+			 }
+		 }
+		 minTree = Self(_vertexs.data(), _vertexs.size());
+		 UnionFindSet findset(_vertexs.size());
+		 int selectedEdges=0;
+		 while (!q.empty()) {
+			 Edge e = q.top();
+			 if (findset.Union(e._srci, e._dsti)) {
+				 minTree._AddEdge(e._srci, e._dsti, e._w);
+				 ret += e._w;
+				 selectedEdges++;
+			 }
+			 q.pop();
+		 }
+		 if (n > 0 && selectedEdges < n - 1) {
+			 throw std::runtime_error("图不连通，无法生成最小生成树");
+		 }
+		 return ret;
 	 }
 private:
 	vector<V> _vertexs;
